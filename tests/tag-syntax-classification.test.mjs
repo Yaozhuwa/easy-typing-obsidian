@@ -44,7 +44,7 @@ const core = loadSource('core.ts');
 const syntax = loadSource('syntax.ts');
 const { RuleEngine, RuleType, RuleScope } = loadSource('rule_engine.ts');
 const { DEFAULT_SETTINGS } = loadSource('settings/settings_types.ts');
-const tagPattern = String.raw`(?<!#)#[\u4e00-\u9fa5\w-\/]+`;
+const tagPattern = DEFAULT_SETTINGS.UserDefinedRegExp.match(/^\/\/(.+)\|\+\+$/m)[1];
 
 function fixture(text, nodes) {
   const state = EditorState.create({ doc: text });
@@ -139,6 +139,16 @@ test('tag classification: protected tags keep their configured boundary-space po
       ...DEFAULT_SETTINGS, UserDefinedRegSwitch: true, UserDefinedRegExp: `${tagPattern}|${policy}`,
     };
     assert.equal(new core.LineFormater().formatLine(state, 1, settings, text.length, 0)[0], expected);
+  }
+});
+
+test('tag classification: enabling the tag example preserves escaped hashes', () => {
+  const settings = { ...DEFAULT_SETTINGS, UserDefinedRegExp: `${tagPattern}|++` };
+  const formatter = new core.LineFormater();
+  for (const text of [String.raw`\#Text`, String.raw`前\#中文`, '##Text']) {
+    const result = formatter.formatLine(fixture(text, []), 1, settings, text.length, 0);
+    assert.equal(result[0], text);
+    assert.equal(result[1], text.length);
   }
 });
 
