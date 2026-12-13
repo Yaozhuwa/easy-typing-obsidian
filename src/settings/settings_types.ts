@@ -78,8 +78,8 @@ export const DEFAULT_SETTINGS: EasyTypingSettings = {
 		"\\[\\!.*?\\][-+]{0,1}|-+\n" +
 		"(file:///|https?://|ftp://|obsidian://|zotero://|www.)[^\\s（）《》。,，！？;；：“”‘’\\)\\(\\[\\]\\{\\}']+|--\n" +
 		"\n[a-zA-Z0-9_\\-.]+@[a-zA-Z0-9_\\-.]+|++\n" +
-		"// Tags in Obsidian" +
-		"//(?<!#)#[\\u4e00-\\u9fa5\\w-\\/]+|++",
+		"// Tags in Obsidian\n" +
+		"//(?<![#\\\\])#[\\u4e00-\\u9fa5\\w-\\/]+|++",
 	UserRulesRespectUserDefinedRegexBlocks: false,
 	debug: false,
 

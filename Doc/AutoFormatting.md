@@ -144,7 +144,7 @@ The plugin includes several default regex blocks:
 | `\[\!.*?\][-+]{0,1}` | `-+` | Obsidian Callout headers |
 | `(file:///\|https?://\|...)...` | `--` | URLs |
 | `[a-zA-Z0-9_\-.]+@[a-zA-Z0-9_\-.]+` | `++` | Email addresses |
-| `(?<!#)#[\u4e00-\u9fa5\w-\/]+` | `++` | Obsidian tags |
+| `(?<![#\\])#[\u4e00-\u9fa5\w-\/]+` | `++` | Obsidian tags (commented out by default, skips `\#`) |
 
 
 ## Areas Excluded from Formatting
